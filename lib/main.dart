@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_movie_app/data/core/api_client.dart';
+import 'package:http/http.dart';
+import 'package:flutter_movie_app/data/data_sources/movie_remote_data_source.dart';
 
 void main() {
+  ApiClient apiClient = new ApiClient(Client());
+  MovieRemoveDataSource dataSource = MovieRemoteDataSourceImpl(apiClient);
+  dataSource.getTrending();
+  dataSource.getPopular();
+  dataSource.getPlayingNow();
+  dataSource.getComingSoon();
   runApp(MyApp());
 }
 
