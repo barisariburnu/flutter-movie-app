@@ -20,12 +20,12 @@ class MovieAppBar extends StatelessWidget {
             onPressed: () {},
             icon: SvgPicture.asset(
               'assets/svgs/menu.svg',
-              height: Sizes.dimen_12.h,
+              height: Sizes.dimen_24.h,
             ),
           ),
           Expanded(
             child: const Logo(
-              height: Sizes.dimen_14,
+              height: Sizes.dimen_32,
             ),
           ),
           IconButton(
@@ -33,7 +33,7 @@ class MovieAppBar extends StatelessWidget {
             icon: Icon(
               Icons.search,
               color: Colors.white,
-              size: Sizes.dimen_12.h,
+              size: Sizes.dimen_24.h,
             ),
           ),
         ],
