@@ -19,28 +19,31 @@ class MovieTabCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {},
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16.w),
-              child: CachedNetworkImage(
-                imageUrl: '${ApiConstants.BASE_IMAGE_URL}$posterPath',
-                fit: BoxFit.cover,
+      child: Padding(
+        padding: EdgeInsets.all(8.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16.w),
+                child: CachedNetworkImage(
+                  imageUrl: '${ApiConstants.BASE_IMAGE_URL}$posterPath',
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(top: 4.h),
-            child: Text(
-              title.intelliTrim(),
-              maxLines: 1,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyText2,
-            ),
-          )
-        ],
+            Padding(
+              padding: EdgeInsets.only(top: 4.h),
+              child: Text(
+                title.intelliTrim(),
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyText2,
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
