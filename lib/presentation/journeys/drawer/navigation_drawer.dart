@@ -9,6 +9,8 @@ class NavigationDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double drawerWidth = ScreenUtil().screenWidth * 2 / 3;
+
     return Container(
       decoration: BoxDecoration(boxShadow: [
         BoxShadow(
@@ -16,7 +18,7 @@ class NavigationDrawer extends StatelessWidget {
           blurRadius: 4,
         )
       ]),
-      width: 250.w,
+      width: drawerWidth,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,8 +27,8 @@ class NavigationDrawer extends StatelessWidget {
               padding: EdgeInsets.only(
                 top: 16.h,
                 bottom: 48.h,
-                left: 24.w,
-                right: 24.w,
+                left: (drawerWidth - 192.h) / 2,
+                right: (drawerWidth - 192.h) / 2,
               ),
               child: Logo(
                 height: 60.h,
