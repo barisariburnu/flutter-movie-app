@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_movie_app/common/constants/size_constants.dart';
-import 'package:flutter_movie_app/common/extensions/size_extensions.dart';
 import 'package:flutter_movie_app/domain/entities/movie_entity.dart';
 import 'package:flutter_movie_app/presentation/blocs/movie_backdrop/movie_backdrop_bloc.dart';
 import 'package:flutter_movie_app/presentation/journeys/home/movie_carousel/animated_movie_card_widget.dart';

@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_movie_app/common/constants/size_constants.dart';
-import 'package:flutter_movie_app/common/extensions/size_extensions.dart';
 import 'package:flutter_movie_app/presentation/widgets/logo.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -10,9 +8,9 @@ class MovieAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(
-        top: ScreenUtil().statusBarHeight + Sizes.dimen_4.h,
-        left: Sizes.dimen_16.w,
-        right: Sizes.dimen_16.w,
+        top: ScreenUtil().statusBarHeight + 4.h,
+        left: 16.w,
+        right: 16.w,
       ),
       child: Row(
         children: <Widget>[
@@ -22,12 +20,12 @@ class MovieAppBar extends StatelessWidget {
             },
             icon: SvgPicture.asset(
               'assets/svgs/menu.svg',
-              height: Sizes.dimen_24.h,
+              height: 24.h,
             ),
           ),
           Expanded(
             child: const Logo(
-              height: Sizes.dimen_32,
+              height: 32,
             ),
           ),
           IconButton(
@@ -35,7 +33,7 @@ class MovieAppBar extends StatelessWidget {
             icon: Icon(
               Icons.search,
               color: Colors.white,
-              size: Sizes.dimen_24.h,
+              size: 24.h,
             ),
           ),
         ],

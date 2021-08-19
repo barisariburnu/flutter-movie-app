@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_movie_app/common/constants/size_constants.dart';
-import 'package:flutter_movie_app/common/extensions/size_extensions.dart';
 import 'package:flutter_movie_app/presentation/journeys/home/movie_carousel/movie_card_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,7 +30,7 @@ class AnimatedMovieCardWidget extends StatelessWidget {
               height: Curves.easeIn.transform(value) *
                   ScreenUtil().screenHeight *
                   0.43,
-              width: Sizes.dimen_230.w,
+              width: 230.w,
               child: child,
             ),
           );

@@ -3,8 +3,6 @@ import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_movie_app/common/constants/size_constants.dart';
-import 'package:flutter_movie_app/common/extensions/size_extensions.dart';
 import 'package:flutter_movie_app/data/core/api_constants.dart';
 import 'package:flutter_movie_app/presentation/blocs/movie_backdrop/movie_backdrop_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,7 +15,7 @@ class MovieBackdropWidget extends StatelessWidget {
       heightFactor: 0.7,
       child: ClipRRect(
         borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(Sizes.dimen_40.w),
+          bottom: Radius.circular(40.w),
         ),
         child: Stack(
           children: <Widget>[
