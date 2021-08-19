@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_expanded_list_tile.dart';
+import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_list_item.dart';
+import 'package:flutter_movie_app/presentation/widgets/logo.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class NavigationDrawer extends StatelessWidget {
+  const NavigationDrawer({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(boxShadow: [
+        BoxShadow(
+          color: Theme.of(context).primaryColor.withOpacity(0.7),
+          blurRadius: 4,
+        )
+      ]),
+      width: 250.w,
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                top: 16.h,
+                bottom: 48.h,
+                left: 24.w,
+                right: 24.w,
+              ),
+              child: Logo(
+                height: 60.h,
+              ),
+            ),
+            NavigationListItem(
+              title: 'Favorite Movies',
+              onPressed: () {},
+            ),
+            NavigationExpandedListItem(
+              title: 'Language',
+              children: ['English', 'Spanish'],
+              onPressed: () {},
+            ),
+            NavigationListItem(
+              title: 'Feedback',
+              onPressed: () {},
+            ),
+            NavigationListItem(
+              title: 'About',
+              onPressed: () {},
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
