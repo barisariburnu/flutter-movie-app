@@ -49,7 +49,6 @@ class NavigationDrawer extends StatelessWidget {
               title: TranslationConstants.language.t(context),
               children: Languages.languages.map((e) => e.value).toList(),
               onPressed: (index) {
-                print(index);
                 BlocProvider.of<LanguageBloc>(context).add(
                   ToggleLanguageEvent(
                     Languages.languages[index],

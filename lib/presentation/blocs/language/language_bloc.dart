@@ -22,7 +22,6 @@ class LanguageBloc extends Bloc<LanguageEvent, LanguageState> {
     LanguageEvent event,
   ) async* {
     if (event is ToggleLanguageEvent) {
-      print(event.language.value);
       yield LanguageLoaded(Locale(event.language.code));
     }
   }
