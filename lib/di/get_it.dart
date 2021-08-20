@@ -6,6 +6,7 @@ import 'package:flutter_movie_app/domain/usecases/get_coming_soon.dart';
 import 'package:flutter_movie_app/domain/usecases/get_playing_now.dart';
 import 'package:flutter_movie_app/domain/usecases/get_popular.dart';
 import 'package:flutter_movie_app/domain/usecases/get_trending.dart';
+import 'package:flutter_movie_app/presentation/blocs/language/language_bloc.dart';
 import 'package:flutter_movie_app/presentation/blocs/movie_backdrop/movie_backdrop_bloc.dart';
 import 'package:flutter_movie_app/presentation/blocs/movie_carousel/movie_carousel_bloc.dart';
 import 'package:flutter_movie_app/presentation/blocs/movie_tabbed/movie_tabbed_bloc.dart';
@@ -50,4 +51,6 @@ Future init() async {
         getPlayingNow: GetPlayingNow(getItInstance()),
         getComingSoon: GetComingSoon(getItInstance()),
       ));
+
+  getItInstance.registerSingleton<LanguageBloc>(LanguageBloc());
 }

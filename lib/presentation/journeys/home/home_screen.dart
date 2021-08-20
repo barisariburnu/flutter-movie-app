@@ -7,6 +7,7 @@ import 'package:flutter_movie_app/presentation/blocs/movie_tabbed/movie_tabbed_b
 import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_drawer.dart';
 import 'package:flutter_movie_app/presentation/journeys/home/movie_carousel/movie_carousel_widget.dart';
 import 'package:flutter_movie_app/presentation/journeys/home/movie_tabbed/movie_tabbed_widget.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -55,20 +56,20 @@ class _HomeScreenState extends State<HomeScreen> {
           bloc: movieCarouselBloc,
           builder: (context, state) {
             if (state is MovieCarouselLoaded) {
-              return Stack(
-                fit: StackFit.expand,
+              return ListView(
+                scrollDirection: Axis.vertical,
                 children: <Widget>[
-                  FractionallySizedBox(
+                  Container(
                     alignment: Alignment.topCenter,
-                    heightFactor: 0.6,
+                    height: ScreenUtil().screenHeight * 0.7,
                     child: MovieCarouselWidget(
                       movies: state.movies,
                       defaultIndex: state.defaultIndex,
                     ),
                   ),
-                  FractionallySizedBox(
+                  Container(
                     alignment: Alignment.bottomCenter,
-                    heightFactor: 0.4,
+                    height: ScreenUtil().screenHeight * 0.4,
                     child: MovieTabbedWidget(),
                   ),
                 ],

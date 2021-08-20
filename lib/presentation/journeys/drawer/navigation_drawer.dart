@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_movie_app/common/constants/languages.dart';
+import 'package:flutter_movie_app/common/constants/translation_constants.dart';
+import 'package:flutter_movie_app/common/extensions/string_extensions.dart';
+import 'package:flutter_movie_app/presentation/blocs/language/language_bloc.dart';
 import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_expanded_list_tile.dart';
 import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_list_item.dart';
 import 'package:flutter_movie_app/presentation/widgets/logo.dart';
@@ -12,12 +17,14 @@ class NavigationDrawer extends StatelessWidget {
     final double drawerWidth = ScreenUtil().screenWidth * 2 / 3;
 
     return Container(
-      decoration: BoxDecoration(boxShadow: [
-        BoxShadow(
-          color: Theme.of(context).primaryColor.withOpacity(0.7),
-          blurRadius: 4,
-        )
-      ]),
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Theme.of(context).primaryColor.withOpacity(0.7),
+            blurRadius: 4,
+          )
+        ],
+      ),
       width: drawerWidth,
       child: SafeArea(
         child: Column(
@@ -35,20 +42,27 @@ class NavigationDrawer extends StatelessWidget {
               ),
             ),
             NavigationListItem(
-              title: 'Favorite Movies',
+              title: TranslationConstants.favoriteMovies.t(context),
               onPressed: () {},
             ),
             NavigationExpandedListItem(
-              title: 'Language',
-              children: ['English', 'Spanish'],
+              title: TranslationConstants.language.t(context),
+              children: Languages.languages.map((e) => e.value).toList(),
+              onPressed: (index) {
+                print(index);
+                BlocProvider.of<LanguageBloc>(context).add(
+                  ToggleLanguageEvent(
+                    Languages.languages[index],
+                  ),
+                );
+              },
+            ),
+            NavigationListItem(
+              title: TranslationConstants.feedback.t(context),
               onPressed: () {},
             ),
             NavigationListItem(
-              title: 'Feedback',
-              onPressed: () {},
-            ),
-            NavigationListItem(
-              title: 'About',
+              title: TranslationConstants.about.t(context),
               onPressed: () {},
             ),
           ],
