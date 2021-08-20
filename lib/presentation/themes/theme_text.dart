@@ -12,9 +12,17 @@ class ThemeText {
         fontSize: 20.sp,
         color: Colors.white,
       );
+  static TextStyle get _whiteHeadline5 => _poppinsTextTheme.headline5!.copyWith(
+        fontSize: 24.sp,
+        color: Colors.white,
+      );
   static TextStyle get whiteSubtitle1 => _poppinsTextTheme.subtitle1!.copyWith(
         color: Colors.white,
         fontSize: 16.sp,
+      );
+  static TextStyle get _whiteButton => _poppinsTextTheme.button!.copyWith(
+        color: Colors.white,
+        fontSize: 14.sp,
       );
   static TextStyle get whiteBodyText2 => _poppinsTextTheme.bodyText2!.copyWith(
         color: Colors.white,
@@ -25,9 +33,11 @@ class ThemeText {
       );
 
   static getTextTheme() => TextTheme(
+        headline5: _whiteHeadline5,
         headline6: _whiteHeadline6,
         subtitle1: whiteSubtitle1,
         bodyText2: whiteBodyText2,
+        button: _whiteButton,
       );
 }
 

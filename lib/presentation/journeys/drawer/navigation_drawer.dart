@@ -6,6 +6,7 @@ import 'package:flutter_movie_app/common/extensions/string_extensions.dart';
 import 'package:flutter_movie_app/presentation/blocs/language/language_bloc.dart';
 import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_expanded_list_tile.dart';
 import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_list_item.dart';
+import 'package:flutter_movie_app/presentation/widgets/app_dialog.dart';
 import 'package:flutter_movie_app/presentation/widgets/logo.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wiredash/wiredash.dart';
@@ -66,9 +67,27 @@ class NavigationDrawer extends StatelessWidget {
             ),
             NavigationListItem(
               title: TranslationConstants.about.t(context),
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).pop();
+                _showDialog(context);
+              },
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  _showDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) => AppDialog(
+        title: TranslationConstants.about,
+        description: TranslationConstants.aboutDescription,
+        buttonText: TranslationConstants.okay,
+        image: Image.asset(
+          'assets/png/tmdb_logo.png',
+          height: 32.h,
         ),
       ),
     );
