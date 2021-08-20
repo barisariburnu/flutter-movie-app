@@ -8,6 +8,7 @@ import 'package:flutter_movie_app/presentation/blocs/language/language_bloc.dart
 import 'package:flutter_movie_app/presentation/journeys/home/home_screen.dart';
 import 'package:flutter_movie_app/presentation/themes/theme_color.dart';
 import 'package:flutter_movie_app/presentation/themes/theme_text.dart';
+import 'package:flutter_movie_app/presentation/widgets/wiredash_app.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MovieApp extends StatefulWidget {
@@ -18,6 +19,7 @@ class MovieApp extends StatefulWidget {
 }
 
 class _MovieAppState extends State<MovieApp> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
   late LanguageBloc _languageBloc;
 
   @override
@@ -41,27 +43,32 @@ class _MovieAppState extends State<MovieApp> {
           if (state is LanguageLoaded) {
             return ScreenUtilInit(
               designSize: Size(360, 690),
-              builder: () => MaterialApp(
-                debugShowCheckedModeBanner: false,
-                title: 'Movie App',
-                theme: ThemeData(
-                  unselectedWidgetColor: AppColor.royalBlue,
-                  primaryColor: AppColor.vulcan,
-                  accentColor: AppColor.royalBlue,
-                  scaffoldBackgroundColor: AppColor.vulcan,
-                  visualDensity: VisualDensity.adaptivePlatformDensity,
-                  textTheme: ThemeText.getTextTheme(),
-                  appBarTheme: const AppBarTheme(elevation: 0),
+              builder: () => WiredashApp(
+                navigatorKey: _navigatorKey,
+                languageCode: state.locale.languageCode,
+                child: MaterialApp(
+                  navigatorKey: _navigatorKey,
+                  debugShowCheckedModeBanner: false,
+                  title: 'Movie App',
+                  theme: ThemeData(
+                    unselectedWidgetColor: AppColor.royalBlue,
+                    primaryColor: AppColor.vulcan,
+                    accentColor: AppColor.royalBlue,
+                    scaffoldBackgroundColor: AppColor.vulcan,
+                    visualDensity: VisualDensity.adaptivePlatformDensity,
+                    textTheme: ThemeText.getTextTheme(),
+                    appBarTheme: const AppBarTheme(elevation: 0),
+                  ),
+                  supportedLocales:
+                      Languages.languages.map((e) => Locale(e.code)).toList(),
+                  locale: state.locale,
+                  localizationsDelegates: [
+                    AppLocalizations.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                  ],
+                  home: HomeScreen(),
                 ),
-                supportedLocales:
-                    Languages.languages.map((e) => Locale(e.code)).toList(),
-                locale: state.locale,
-                localizationsDelegates: [
-                  AppLocalizations.delegate,
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                ],
-                home: HomeScreen(),
               ),
             );
           } else {

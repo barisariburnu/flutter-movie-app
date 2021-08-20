@@ -8,6 +8,7 @@ import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_expand
 import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_list_item.dart';
 import 'package:flutter_movie_app/presentation/widgets/logo.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wiredash/wiredash.dart';
 
 class NavigationDrawer extends StatelessWidget {
   const NavigationDrawer({Key? key}) : super(key: key);
@@ -58,7 +59,10 @@ class NavigationDrawer extends StatelessWidget {
             ),
             NavigationListItem(
               title: TranslationConstants.feedback.t(context),
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).pop();
+                Wiredash.of(context)!.show();
+              },
             ),
             NavigationListItem(
               title: TranslationConstants.about.t(context),
