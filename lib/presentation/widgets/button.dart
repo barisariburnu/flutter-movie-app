@@ -28,8 +28,8 @@ class Button extends StatelessWidget {
         ),
       ),
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      margin: EdgeInsets.symmetric(vertical: 12.h),
-      height: 16.h,
+      margin: EdgeInsets.only(top: 24.h, bottom: 8.h),
+      height: 36.h,
       child: TextButton(
         onPressed: onPressed,
         child: Text(

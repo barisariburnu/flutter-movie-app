@@ -86,7 +86,7 @@ class NavigationDrawer extends StatelessWidget {
         description: TranslationConstants.aboutDescription,
         buttonText: TranslationConstants.okay,
         image: Image.asset(
-          'assets/png/tmdb_logo.png',
+          'assets/pngs/tmdb_logo.png',
           height: 32.h,
         ),
       ),

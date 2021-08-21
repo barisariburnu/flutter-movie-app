@@ -30,10 +30,8 @@ class AppDialog extends StatelessWidget {
         ),
       ),
       child: Container(
-        padding: EdgeInsets.only(
-          top: 4.h,
-          left: 16.w,
-          right: 16.w,
+        padding: EdgeInsets.all(
+          16.h,
         ),
         decoration: BoxDecoration(
           boxShadow: [
@@ -51,7 +49,7 @@ class AppDialog extends StatelessWidget {
               style: Theme.of(context).textTheme.headline5,
             ),
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 6.h),
+              padding: EdgeInsets.symmetric(vertical: 12.h),
               child: Text(
                 description.t(context),
                 textAlign: TextAlign.center,
