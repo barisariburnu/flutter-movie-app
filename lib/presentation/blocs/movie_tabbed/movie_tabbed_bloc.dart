@@ -14,14 +14,11 @@ part 'movie_tabbed_event.dart';
 part 'movie_tabbed_state.dart';
 
 class MovieTabbedBloc extends Bloc<MovieTabbedEvent, MovieTabbedState> {
-  final GetPopular getPopular;
-  final GetPlayingNow getPlayingNow;
-  final GetComingSoon getComingSoon;
+  final GetPopular? getPopular;
+  final GetPlayingNow? getPlayingNow;
+  final GetComingSoon? getComingSoon;
 
-  MovieTabbedBloc(
-      {required this.getPopular,
-      required this.getPlayingNow,
-      required this.getComingSoon})
+  MovieTabbedBloc({this.getPopular, this.getPlayingNow, this.getComingSoon})
       : super(MovieTabbedInitial());
 
   @override
@@ -33,21 +30,23 @@ class MovieTabbedBloc extends Bloc<MovieTabbedEvent, MovieTabbedState> {
 
       switch (event.currentTabIndex) {
         case 0:
-          moviesEither = await getPopular(NoParams());
+          moviesEither = await getPopular!(NoParams());
           break;
         case 1:
-          moviesEither = await getPlayingNow(NoParams());
+          moviesEither = await getPlayingNow!(NoParams());
           break;
         case 2:
-          moviesEither = await getComingSoon(NoParams());
+          moviesEither = await getComingSoon!(NoParams());
           break;
       }
       yield moviesEither.fold(
-          (l) => MovieTabLoadError(currentTabIndex: event.currentTabIndex),
-          (movies) {
+          (l) => MovieTabLoadError(
+                currentTabIndex: event.currentTabIndex,
+                errorType: l.appErrorType,
+              ), (movies) {
         return MovieTabChanged(
           currentTabIndex: event.currentTabIndex,
-          movies: movies,
+          movies: [],
         );
       });
     }

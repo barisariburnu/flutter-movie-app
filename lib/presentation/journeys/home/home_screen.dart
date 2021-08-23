@@ -7,6 +7,7 @@ import 'package:flutter_movie_app/presentation/blocs/movie_tabbed/movie_tabbed_b
 import 'package:flutter_movie_app/presentation/journeys/drawer/navigation_drawer.dart';
 import 'package:flutter_movie_app/presentation/journeys/home/movie_carousel/movie_carousel_widget.dart';
 import 'package:flutter_movie_app/presentation/journeys/home/movie_tabbed/movie_tabbed_widget.dart';
+import 'package:flutter_movie_app/presentation/widgets/app_error_widget.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -73,6 +74,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: MovieTabbedWidget(),
                   ),
                 ],
+              );
+            } else if (state is MovieCarouselError) {
+              return AppErrorWidget(
+                onPressed: () => movieCarouselBloc.add(
+                  CarouselLoadEvent(),
+                ),
+                errorType: state.errorType,
               );
             }
             return const SizedBox.shrink();

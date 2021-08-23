@@ -4,10 +4,9 @@ import 'package:flutter_movie_app/domain/entities/movie_entity.dart';
 import 'package:flutter_movie_app/presentation/journeys/home/movie_tabbed/movie_tab_card_widget.dart';
 
 class MovieListViewBuilder extends StatelessWidget {
-  final List<MovieEntity> movies;
+  final List<MovieEntity>? movies;
 
-  const MovieListViewBuilder({Key? key, required this.movies})
-      : super(key: key);
+  const MovieListViewBuilder({Key? key, this.movies}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +16,7 @@ class MovieListViewBuilder extends StatelessWidget {
         shrinkWrap: true,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          final MovieEntity movie = movies[index];
+          final MovieEntity movie = movies![index];
           return MovieTabCardWidget(
               movieId: movie.id,
               title: movie.title,
@@ -28,7 +27,7 @@ class MovieListViewBuilder extends StatelessWidget {
             width: 14.w,
           );
         },
-        itemCount: movies.length,
+        itemCount: movies!.length,
       ),
     );
   }

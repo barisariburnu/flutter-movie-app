@@ -12,16 +12,20 @@ abstract class MovieTabbedState extends Equatable {
 class MovieTabbedInitial extends MovieTabbedState {}
 
 class MovieTabChanged extends MovieTabbedState {
-  final List<MovieEntity> movies;
+  final List<MovieEntity>? movies;
 
-  const MovieTabChanged({required int currentTabIndex, required this.movies})
+  const MovieTabChanged({required int currentTabIndex, this.movies})
       : super(currentTabIndex: currentTabIndex);
 
   @override
-  List<Object> get props => [currentTabIndex, movies];
+  List<Object> get props => [currentTabIndex, movies!];
 }
 
 class MovieTabLoadError extends MovieTabbedState {
-  const MovieTabLoadError({required int currentTabIndex})
-      : super(currentTabIndex: currentTabIndex);
+  final AppErrorType errorType;
+
+  const MovieTabLoadError({
+    required int currentTabIndex,
+    required this.errorType,
+  }) : super(currentTabIndex: currentTabIndex);
 }
