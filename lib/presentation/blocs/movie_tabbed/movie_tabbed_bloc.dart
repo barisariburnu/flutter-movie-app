@@ -46,7 +46,7 @@ class MovieTabbedBloc extends Bloc<MovieTabbedEvent, MovieTabbedState> {
               ), (movies) {
         return MovieTabChanged(
           currentTabIndex: event.currentTabIndex,
-          movies: [],
+          movies: movies,
         );
       });
     }
