@@ -68,6 +68,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       defaultIndex: state.defaultIndex,
                     ),
                   ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 8.w,
+                    ),
+                  ),
                   Container(
                     alignment: Alignment.bottomCenter,
                     height: ScreenUtil().screenHeight * 0.4,
