@@ -39,21 +39,21 @@ class CastCrewResultModel {
 
 class CastModel extends CastEntity {
   final int castId;
-  final String character;
   final String creditId;
   final int gender;
   final int id;
   final String name;
-  final String profilePath;
+  final String? character;
+  final String? profilePath;
 
   CastModel({
     required this.castId,
-    required this.character,
     required this.creditId,
     required this.gender,
     required this.id,
     required this.name,
-    required this.profilePath,
+    this.character,
+    this.profilePath,
   }) : super(
           creditId: creditId,
           name: name,
@@ -93,7 +93,7 @@ class Crew {
   late int id;
   late String job;
   late String name;
-  late String profilePath;
+  late String? profilePath;
 
   Crew(
       {required this.creditId,
@@ -102,7 +102,7 @@ class Crew {
       required this.id,
       required this.job,
       required this.name,
-      required this.profilePath});
+      this.profilePath});
 
   Crew.fromJson(Map<String, dynamic> json) {
     creditId = json['credit_id'];

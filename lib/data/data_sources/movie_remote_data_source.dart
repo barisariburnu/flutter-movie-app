@@ -60,8 +60,6 @@ class MovieRemoteDataSourceImpl extends MovieRemoteDataSource {
   Future<List<CastModel>> getCastCrew(int id) async {
     final response = await _client.get('movie/$id/credits');
     final cast = CastCrewResultModel.fromJson(response).cast;
-    print("response");
-    print(cast);
     return cast;
   }
 
